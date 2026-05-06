@@ -1,0 +1,132 @@
+# 竞品情报分析系统 - 配置文件
+
+# 数据采集配置
+crawler:
+  sources:
+    - name: "官网"
+      type: "web"
+      priority: 5
+    - name: "微博"
+      type: "social"
+      priority: 4
+    - name: "知乎"
+      type: "q&a"
+      priority: 3
+    - name: "小红书"
+      type: "social"
+      priority: 3
+    - name: "新闻源"
+      type: "news"
+      priority: 4
+  
+  rate_limit:
+    requests_per_minute: 30
+    retry_times: 3
+    timeout_seconds: 30
+
+# 清洗配置
+cleaner:
+  deduplication:
+    enabled: true
+    method: "content_hash"  # content_hash, semantic_similarity
+    similarity_threshold: 0.9
+  
+  content_filter:
+    min_length: 20
+    remove_html: true
+    remove_emoji: false
+
+# 分析配置
+analyzer:
+  sentiment_analysis:
+    enabled: true
+    model: "rule_based"  # rule_based, llm
+  
+  trend_detection:
+    enabled: true
+    time_window_days: 7
+  
+  category_detection:
+    enabled: true
+    categories:
+      - "product"
+      - "pricing"
+      - "marketing"
+      - "user_feedback"
+      - "partnership"
+      - "other"
+
+# 告警配置
+alert:
+  thresholds:
+    negative_feedback_count: 3
+    price_drop_percentage: 10
+  
+  urgent_keywords:
+    - "紧急"
+    - "故障"
+    - "下架"
+    - "投诉"
+    - "重大"
+    - "危机"
+  
+  notification_channels:
+    - type: "console"
+      enabled: true
+    # - type: "wechat"
+    #   webhook: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx"
+    # - type: "email"
+    #   smtp: "smtp.example.com"
+
+# 调度配置
+scheduler:
+  enabled: true
+  interval_hours: 6
+  timezone: "Asia/Shanghai"
+  
+  schedule:
+    - name: "daily_summary"
+      cron: "0 9 * * *"
+      enabled: true
+    - name: "weekly_report"
+      cron: "0 9 * * 1"
+      enabled: true
+
+# LLM 配置 (可选)
+llm:
+  provider: "openai"  # openai, deepseek, local
+  model: "gpt-4o"
+  temperature: 0.3
+  max_tokens: 2000
+  
+  # API 配置 (从环境变量读取)
+  api_key_env: "OPENAI_API_KEY"
+  base_url: null  # 自定义 API 地址
+
+# 向量数据库配置 (可选)
+vector_store:
+  enabled: false
+  type: "chromadb"
+  persist_directory: "./data/chroma"
+  collection_name: "market_intelligence"
+
+# 输出配置
+output:
+  directory: "./output"
+  formats:
+    - "markdown"
+    - "json"
+  
+  reports:
+    weekly:
+      enabled: true
+      filename: "weekly_report_{date}.md"
+    daily:
+      enabled: true
+      filename: "daily_summary_{date}.md"
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/app.log"

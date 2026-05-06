@@ -1,0 +1,42 @@
+[
+  {
+    "name": "竞品A",
+    "website": "https://competitor-a.com",
+    "keywords": ["产品更新", "价格", "新功能", "版本发布"],
+    "priority": 5,
+    "sources": ["官网", "微博", "知乎"],
+    "monitor_frequency": "daily"
+  },
+  {
+    "name": "竞品B", 
+    "website": "https://competitor-b.com",
+    "keywords": ["发布", "活动", "促销", "优惠"],
+    "priority": 4,
+    "sources": ["官网", "小红书", "公众号"],
+    "monitor_frequency": "daily"
+  },
+  {
+    "name": "竞品C",
+    "website": "https://competitor-c.com",
+    "keywords": ["版本", "功能", "定价", "更新"],
+    "priority": 3,
+    "sources": ["官网", "微博"],
+    "monitor_frequency": "weekly"
+  },
+  {
+    "name": "竞品D",
+    "website": "https://competitor-d.com",
+    "keywords": ["新品", "发布会", "合作"],
+    "priority": 4,
+    "sources": ["官网", "微博", "知乎", "新闻源"],
+    "monitor_frequency": "daily"
+  },
+  {
+    "name": "竞品E",
+    "website": "https://competitor-e.com",
+    "keywords": ["产品", "服务", "升级"],
+    "priority": 3,
+    "sources": ["官网"],
+    "monitor_frequency": "weekly"
+  }
+]
